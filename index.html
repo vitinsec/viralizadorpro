@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Jornada Viral 7D</title>
+
+<!-- GOOGLE FONTS -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:'Segoe UI',sans-serif;
+  background:#0B0F1A;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* GRADIENT BACKGROUND */
+.bg{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:radial-gradient(circle at 20% 20%, #3B82F620, transparent),
+             radial-gradient(circle at 80% 80%, #22C55E20, transparent);
+  z-index:-1;
+}
+
+/* CONTAINER */
+.container{
+  max-width:1100px;
+  margin:0 auto;
+  padding:2rem;
+}
+
+/* TEXT */
+.neon{
+  background:linear-gradient(90deg,#3B82F6,#22C55E);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.emotional-text {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 3.2rem;
+  line-height: 1.2;
+  text-shadow: 0 5px 15px rgba(0,0,0,0.5);
+  background: linear-gradient(135deg, #fff 40%, #9CA3AF);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.muted{color:#9CA3AF;}
+
+/* BUTTON */
+.btn{
+  display:inline-block;
+  padding:1rem 2rem;
+  background:linear-gradient(135deg,#3B82F6,#22C55E);
+  color:#000;
+  font-weight:bold;
+  border-radius:12px;
+  text-decoration:none;
+  transition:.3s;
+}
+
+.btn:hover{
+  transform:scale(1.08);
+  box-shadow:0 15px 40px rgba(59,130,246,0.4);
+}
+
+/* CARD */
+.card{
+  background:rgba(17,24,39,0.6);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.05);
+  border-radius:16px;
+  padding:1.5rem;
+  transition:.4s;
+}
+
+.card:hover{
+  transform:translateY(-8px) scale(1.02);
+  box-shadow:0 20px 40px rgba(0,0,0,0.6);
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  gap:1rem;
+}
+
+.grid-3{
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+}
+
+/* SECTIONS */
+.section{
+  margin-top:5rem;
+  text-align:center;
+  opacity:0;
+  transform:translateY(40px);
+  transition:all .8s ease;
+}
+
+.section.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* FLOAT EFFECT */
+.float{
+  animation:float 6s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+}
+
+/* 3D HOVER EFFECT */
+.perspective {
+  perspective: 1000px;
+}
+.card-3d {
+  background:rgba(17,24,39,0.6);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.05);
+  border-radius:16px;
+  padding:2rem 1.5rem;
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  transform-style: preserve-3d;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.card-3d::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 50%; height: 100%;
+  background: linear-gradient(to right, transparent, rgba(255,255,255,0.1), transparent);
+  transform: skewX(-20deg);
+  transition: 0.6s;
+}
+
+.card-3d:hover::before {
+  left: 150%;
+}
+
+.card-3d:hover {
+  transform: translateY(-10px) rotateX(10deg) rotateY(-5deg) scale(1.05);
+  box-shadow: -10px 20px 40px rgba(0,0,0,0.5), 0 0 15px rgba(59,130,246,0.3);
+  border-color: rgba(59,130,246,0.4);
+}
+
+.icon-box {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,rgba(59,130,246,0.2),rgba(34,197,94,0.2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  margin: 0 auto 1.5rem;
+  box-shadow: inset 0 0 10px rgba(59,130,246,0.3);
+  transform: translateZ(30px);
+  transition: .4s;
+}
+
+.card-3d:hover .icon-box {
+  transform: translateZ(50px) scale(1.1);
+  background: linear-gradient(135deg,rgba(59,130,246,0.4),rgba(34,197,94,0.4));
+}
+
+.card-3d h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+  transform: translateZ(20px);
+  color: #fff;
+  transition: .4s;
+}
+
+.card-3d:hover h3 {
+  color: #3B82F6;
+  transform: translateZ(40px);
+}
+
+.card-3d p.desc {
+  font-size: 0.95rem;
+  color: #9CA3AF;
+  transform: translateZ(15px);
+  transition: .4s;
+}
+
+.card-3d:hover p.desc {
+  transform: translateZ(30px);
+  color: #D1D5DB;
+}
+
+.pulse {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); }
+  70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(59, 130, 246, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+}
+
+/* OFFERS GRID */
+.grid-4 {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.offer-card {
+  background: linear-gradient(145deg, rgba(17,24,39,0.8), rgba(11,15,26,0.9));
+  border: 1px solid rgba(59,130,246,0.2);
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  transition: .4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.offer-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(59,130,246,0.2);
+  border-color: #22C55E;
+}
+
+.offer-title {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #fff;
+  margin-top: 1rem;
+}
+
+.offer-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  display: inline-block;
+}
+
+/* PREVIEW IMAGE CONTAINER */
+.preview-container {
+  position: relative;
+  margin: 3rem auto 1rem;
+  max-width: 900px;
+  border-radius: 20px;
+  padding: 6px;
+  background: linear-gradient(135deg, rgba(59,130,246,0.3), rgba(34,197,94,0.3));
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6), 0 0 40px rgba(34,197,94,0.1);
+  transform: perspective(1000px) rotateX(6deg);
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.6s ease;
+}
+
+.preview-container:hover {
+  transform: perspective(1000px) rotateX(0deg) scale(1.02);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.8), 0 0 60px rgba(59,130,246,0.3);
+}
+
+.preview-container img {
+  width: 100%;
+  border-radius: 14px;
+  display: block;
+  border: 1px solid rgba(255,255,255,0.05);
+  background-color: #0B0F1A;
+}
+
+.preview-badge {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #3B82F6, #22C55E);
+  color: #000;
+  padding: 8px 24px;
+  border-radius: 30px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  z-index: 10;
+}
+
+
+/* =====================
+   HERO SECTION
+   ===================== */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+  background-image: url('images/image1.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Dark overlay */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.62);
+  z-index: 1;
+}
+
+/* Bottom fade into page background */
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 220px;
+  background: linear-gradient(to bottom, transparent, #0B0F1A);
+  z-index: 2;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  padding: 2rem;
+  max-width: 860px;
+  animation: heroFadeIn 1.2s ease both;
+}
+
+@keyframes heroFadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  background: linear-gradient(90deg, #3B82F6, #22C55E);
+  color: #000;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 20px;
+  border-radius: 30px;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 20px rgba(34,197,94,0.35);
+}
+
+.hero-headline {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  line-height: 1.15;
+  color: #fff;
+  text-shadow: 0 6px 30px rgba(0,0,0,0.7);
+  margin-bottom: 1.2rem;
+}
+
+.hero-headline .neon {
+  background: linear-gradient(90deg,#3B82F6,#22C55E);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-sub {
+  font-size: clamp(1rem, 2.2vw, 1.25rem);
+  color: #D1D5DB;
+  max-width: 600px;
+  margin: 0 auto 2.2rem;
+  line-height: 1.7;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+}
+
+.hero-cta {
+  display: inline-block;
+  padding: 1rem 2.6rem;
+  background: linear-gradient(135deg, #3B82F6, #22C55E);
+  color: #000;
+  font-size: 1.05rem;
+  font-weight: 800;
+  border-radius: 14px;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  transition: transform .3s, box-shadow .3s;
+  box-shadow: 0 10px 30px rgba(59,130,246,0.45);
+}
+
+.hero-cta:hover {
+  transform: scale(1.07);
+  box-shadow: 0 18px 45px rgba(34,197,94,0.5);
+}
+
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.5;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+.hero-scroll-hint span {
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.hero-scroll-hint svg {
+  fill: #fff;
+  width: 20px;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    background-attachment: scroll;
+  }
+  .hero-headline { font-size: 2rem; }
+  .hero-sub { font-size: 1rem; }
+}
+
+/* =====================
+   STICKY TOP BAR
+   ===================== */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 9999;
+  background: linear-gradient(90deg, #0f1724 0%, #111827 50%, #0f1724 100%);
+  border-bottom: 1px solid rgba(59,130,246,0.25);
+  padding: 10px 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  backdrop-filter: blur(8px);
+}
+
+.topbar-text {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #F3F4F6;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.topbar-text span.highlight {
+  background: linear-gradient(90deg, #3B82F6, #22C55E);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 900;
+}
+
+.topbar-badge {
+  background: linear-gradient(135deg, #3B82F6, #22C55E);
+  color: #000;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  padding: 3px 12px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: topbarPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes topbarPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0.4); }
+  50%       { box-shadow: 0 0 0 8px rgba(34,197,94,0); }
+}
+
+/* push body down so topbar doesn't overlap hero */
+body { padding-top: 44px; }
+
+@media (max-width: 480px) {
+  .topbar-text { font-size: 0.78rem; }
+  .topbar-badge { display: none; }
+}
+
+/* =====================
+   DISCOUNT BUTTON
+   ===================== */
+
+/* Price block — smooth transitions */
+#price-original {
+  font-size: 1rem;
+  color: #6B7280;
+  text-decoration: line-through;
+  transition: opacity .4s ease, color .4s ease;
+}
+
+#price-final {
+  transition: opacity .4s ease, transform .4s ease;
+  display: inline-block;
+}
+
+#price-note {
+  transition: color .4s ease;
+}
+
+#price-discount-tag {
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  color: #22C55E;
+  font-weight: 800;
+  font-size: 1.5rem;
+  margin: 0.2rem 0;
+  transition: opacity .5s ease, max-height .5s ease;
+}
+
+#price-discount-tag.show {
+  opacity: 1;
+  max-height: 80px;
+}
+
+/* Discount activation block */
+.discount-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+#discount-btn {
+  background: linear-gradient(135deg, #22C55E, #16A34A);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  border: none;
+  border-radius: 12px;
+  padding: 0.9rem 2rem;
+  cursor: pointer;
+  transition: transform .25s ease, box-shadow .25s ease, opacity .3s ease;
+  box-shadow: 0 6px 20px rgba(34,197,94,0.3);
+  white-space: nowrap;
+}
+
+#discount-btn:hover:not(:disabled) {
+  transform: scale(1.05);
+  box-shadow: 0 10px 28px rgba(34,197,94,0.5);
+}
+
+#discount-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+#discount-btn:disabled {
+  background: linear-gradient(135deg, #16A34A, #15803D);
+  cursor: default;
+  box-shadow: 0 0 0 3px rgba(34,197,94,0.35), 0 6px 20px rgba(34,197,94,0.2);
+}
+
+/* Feedback message */
+#discount-feedback {
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #86EFAC;
+  text-align: center;
+  line-height: 1.5;
+  transition: opacity .5s ease, max-height .5s ease;
+}
+
+#discount-feedback.show {
+  opacity: 1;
+  max-height: 60px;
+}
+
+/* btn-main — smooth href swap */
+.btn-main {
+  transition: box-shadow .3s ease;
+}
+
+/* =====================
+   IMAGE SLIDER — BROWSER MOCKUP
+   ===================== */
+.slider-section {
+  margin-top: 3.5rem;
+  text-align: center;
+}
+
+.slider-eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #6B7280;
+  font-weight: 600;
+  margin-bottom: 0.55rem;
+}
+
+.slider-section h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.3rem;
+}
+
+.slider-sub {
+  font-size: 0.93rem;
+  color: #9CA3AF;
+  margin-bottom: 1.8rem;
+}
+
+/* Outer glow card — gradient border */
+.slider-card {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  border-radius: 18px;
+  padding: 2px;
+  background: linear-gradient(135deg, rgba(59,130,246,0.35), rgba(34,197,94,0.25), rgba(59,130,246,0.15));
+  box-shadow:
+    0 32px 80px rgba(0,0,0,0.65),
+    0 0 60px rgba(59,130,246,0.08);
+}
+
+.slider-card-inner {
+  border-radius: 16px;
+  overflow: hidden;
+  background: #111827;
+}
+
+/* Browser chrome bar */
+.browser-bar {
+  background: #1a2236;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  padding: 11px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.browser-dots {
+  display: flex;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.browser-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.browser-dot.red    { background: #FF5F57; }
+.browser-dot.yellow { background: #FFBD2E; }
+.browser-dot.green  { background: #28C840; }
+
+.browser-url {
+  flex: 1;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 7px;
+  padding: 5px 14px;
+  font-size: 0.73rem;
+  color: #6B7280;
+  font-family: 'Segoe UI', monospace;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  letter-spacing: 0.2px;
+}
+
+/* Slider overflow container */
+.slider-wrapper {
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  background: #0D1117;
+  position: relative;
+}
+
+.slider-wrapper:active { cursor: grabbing; }
+
+.slider-track {
+  display: flex;
+  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+/* Each slide: centered + padded — never distorts */
+.slider-slide {
+  min-width: 100%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0D1117;
+  min-height: 400px;
+  padding: 2.5rem 3rem;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.slider-slide img {
+  max-width: 100%;
+  max-height: 340px;
+  width: auto;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow:
+    0 8px 32px rgba(0,0,0,0.6),
+    0 0 0 1px rgba(255,255,255,0.05);
+  -webkit-user-drag: none;
+  transition: transform .4s ease;
+}
+
+/* Slide bottom label */
+.slide-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 2rem 1.5rem 1rem;
+  background: linear-gradient(to top, rgba(13,17,23,0.95) 40%, transparent);
+  text-align: left;
+  pointer-events: none;
+}
+
+.slide-label-chip {
+  display: inline-block;
+  background: rgba(59,130,246,0.15);
+  border: 1px solid rgba(59,130,246,0.3);
+  border-radius: 20px;
+  padding: 3px 11px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #93C5FD;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.slide-label-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #E5E7EB;
+}
+
+/* Dot navigation */
+.slider-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  margin-top: 1.2rem;
+}
+
+.slider-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.18);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: background .3s ease, width .3s ease, border-radius .3s ease;
+  outline: none;
+}
+
+.slider-dot.active {
+  background: #22C55E;
+  width: 24px;
+  border-radius: 4px;
+}
+
+@media (max-width: 640px) {
+  .slider-slide {
+    min-height: 280px;
+    padding: 1.5rem 1rem 3.5rem;
+  }
+  .slider-slide img { max-height: 200px; }
+  .slider-card { border-radius: 14px; }
+  .slider-card-inner { border-radius: 12px; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ==========================================
+     STICKY TOP BAR
+     ========================================== -->
+<div class="topbar" id="topbar" role="banner">
+  <p class="topbar-text">
+    🏷️ Cupom disponível: <span class="highlight">QUERO</span>
+  </p>
+  <div class="topbar-badge">Desconto Ativo</div>
+</div>
+
+<!-- ==========================================
+     HERO SECTION — FULL WIDTH
+     ========================================== -->
+<section class="hero" id="hero">
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">✦ Viralizador PRO+ ✦</div>
+
+    <h1 class="hero-headline">
+      Você não precisa de sorte.<br>
+      <span class="neon">Você precisa de direção.</span>
+    </h1>
+
+    <p class="hero-sub">
+      Existe um padrão por trás dos vídeos que viralizam no YouTube Shorts.<br>
+      Acesse o método e comece a crescer com estratégia.
+    </p>
+
+    <a href="https://mpago.la/2p6F779" class="hero-cta" id="hero-cta-btn">
+      COMEÇAR AGORA →
+    </a>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="hero-scroll-hint" aria-hidden="true">
+    <span>role para baixo</span>
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 16l-6-6h12z"/></svg>
+  </div>
+
+</section>
+
+<div class="bg"></div>
+
+<div class="container">
+
+<!-- IMAGE SLIDER — MEMBER AREA SHOWCASE -->
+<section class="section slider-section" id="showcase-section">
+
+  <p class="slider-eyebrow">✦ Pré-visualização exclusiva</p>
+  <h2>Sua nova <span class="neon">área de membros</span></h2>
+  <p class="slider-sub">Tudo organizado, pronto para usar</p>
+
+  <!-- Browser Mockup Card -->
+  <div class="slider-card">
+    <div class="slider-card-inner">
+
+      <!-- Chrome bar -->
+      <div class="browser-bar">
+        <div class="browser-dots">
+          <span class="browser-dot red"></span>
+          <span class="browser-dot yellow"></span>
+          <span class="browser-dot green"></span>
+        </div>
+        <div class="browser-url">viralizador.pro/membros</div>
+      </div>
+
+      <!-- Slider -->
+      <div class="slider-wrapper" id="sliderWrapper">
+        <div class="slider-track" id="sliderTrack">
+
+          <div class="slider-slide">
+            <img src="images/image2.png" alt="Validador de Shorts" loading="eager" decoding="async">
+            <div class="slide-label">
+              <div class="slide-label-chip">⚡ Ferramenta Principal</div>
+              <div class="slide-label-title">Validador de Shorts com Inteligência Artificial</div>
+            </div>
+          </div>
+
+          <div class="slider-slide">
+            <img src="images/image3.png" alt="IA Analisando" loading="lazy" decoding="async">
+            <div class="slide-label">
+              <div class="slide-label-chip">🤖 IA em ação</div>
+              <div class="slide-label-title">Buscando dados virais em tempo real</div>
+            </div>
+          </div>
+
+          <div class="slider-slide">
+            <img src="images/image4.png" alt="Processamento" loading="lazy" decoding="async">
+            <div class="slide-label">
+              <div class="slide-label-chip">📊 Processando</div>
+              <div class="slide-label-title">Analisando Shorts virais do seu nicho</div>
+            </div>
+          </div>
+
+          <div class="slider-slide">
+            <img src="images/image5.png" alt="Resultado da Análise" loading="lazy" decoding="async">
+            <div class="slide-label">
+              <div class="slide-label-chip">✅ Resultado</div>
+              <div class="slide-label-title">Qualificação viral completa com pontuação</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="slider-dots" id="sliderDots" role="tablist" aria-label="Navegar entre telas"></div>
+
+</section>
+
+<!-- OFERTAS INCLUSAS -->
+<section class="section">
+
+<h2>
+Tudo o que você <span class="neon">leva hoje</span>
+</h2>
+
+<div class="grid grid-4" style="margin-top:3rem;">
+
+<div class="offer-card">
+<div class="offer-icon">⚡</div>
+<div class="offer-title">Validador de Shorts</div>
+</div>
+<div class="offer-card">
+<div class="offer-icon">🎯</div>
+<div class="offer-title">Estratégias por Nicho</div>
+</div>
+<div class="offer-card">
+<div class="offer-icon">📝</div>
+<div class="offer-title">Galeria de Prompts</div>
+</div>
+<div class="offer-card">
+<div class="offer-icon">🚀</div>
+<div class="offer-title">Jornada Viral</div>
+</div>
+
+</div>
+
+<a href="https://mpago.la/2p6F779" class="btn pulse" style="margin-top:2.5rem;">
+GARANTIR MEU ACESSO COMPLETO →
+</a>
+
+</section>
+
+<!-- TRANSFORMAÇÃO -->
+<section class="section">
+
+<h2 class="emotional-text">
+De perdido…<br>
+para alguém que sabe o que postar.
+</h2>
+
+<p class="muted">
+Você não vai mais tentar.<br>
+Você vai seguir um processo.
+</p>
+
+</section>
+
+<!-- DOR -->
+<section class="section">
+
+<h2>O que trava você hoje:</h2>
+
+<div class="grid grid-3 perspective" style="margin-top:3rem;">
+
+<div class="card-3d">
+  <div class="icon-box">📉</div>
+  <h3>Posta e não cresce</h3>
+  <p class="desc">O conteúdo é bom, mas o alcance não passa de poucas visualizações.</p>
+</div>
+<div class="card-3d">
+  <div class="icon-box">🤯</div>
+  <h3>Fica sem ideias</h3>
+  <p class="desc">Encara a tela em branco sem saber qual roteiro gravar hoje.</p>
+</div>
+<div class="card-3d">
+  <div class="icon-box">❓</div>
+  <h3>Não sabe o que funciona</h3>
+  <p class="desc">Tenta várias estratégias, mas nenhuma traz resultados previsíveis.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- POSSÍVEIS GANHOS -->
+<section class="section">
+
+<h2>
+O poder de viralizar e <span style="background:linear-gradient(90deg,#F59E0B,#FCD34D);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:bold;">Gerar Lucro</span>
+</h2>
+<p class="muted" style="margin-top:0.5rem; margin-bottom: 1rem;">O Youtube Shorts é a maior oportunidade de escala hoje.</p>
+
+<div class="preview-container">
+  <div class="preview-badge" style="background: linear-gradient(90deg, #F59E0B, #FCD34D); color: #000; box-shadow: 0 10px 20px rgba(245, 158, 11, 0.3);">Monetização Acelerada</div>
+  <!-- Para a imagem funcionar, coloque-a na mesma pasta com o nome 'ganhos.png' -->
+  <img src="images/ganhos.jpg" alt="Resultados e Ganhos com Shorts">
+</div>
+
+</section>
+
+<!-- BENEFÍCIOS -->
+<section class="section">
+
+<h2>O que você recebe:</h2>
+
+<div class="grid grid-3" style="margin-top:2rem;">
+
+<div class="card">✔ Passo a passo completo</div>
+<div class="card">✔ Ideias prontas</div>
+<div class="card">✔ Roteiros automáticos</div>
+<div class="card">✔ Estratégias virais</div>
+<div class="card">✔ Crescimento acelerado</div>
+
+</div>
+
+</section>
+
+<!-- PREÇO -->
+<section class="section" id="pricing-section">
+
+<p id="price-original">De R$97</p>
+
+<h1 id="price-final" class="neon" style="font-size:3rem;">R$30</h1>
+
+<div id="price-discount-tag">🎉 Por apenas R$19 com desconto!</div>
+
+<p id="price-note" style="color:#FB923C;margin-top:0.5rem;">
+⚠️ Oferta por tempo limitado
+</p>
+
+<a href="https://mpago.la/2p6F779" class="btn btn-main" id="main-buy-btn" style="margin-top:1.5rem;">
+QUERO ACESSO AGORA →
+</a>
+
+
+
+
+
+</div>
+
+<script>
+// ── SCROLL REVEAL ────────────────────────────────────
+const sections = document.querySelectorAll('.section');
+
+function checkScroll() {
+  const trigger = window.innerHeight * 0.85;
+  sections.forEach(function(sec) {
+    if (sec.getBoundingClientRect().top < trigger) sec.classList.add('show');
+  });
+}
+
+window.addEventListener('scroll', checkScroll);
+window.addEventListener('load', checkScroll);
+
+// ── DISCOUNT CONFIG ────────────────────────────────
+// 👈 Coloque aqui o link do Mercado Pago com desconto
+var LINK_DESCONTO = 'https://mpago.la/2p6F779';
+
+// ── ACTIVATE DISCOUNT (one-click) ──────────────────────
+function activateDiscount() {
+  var btn      = document.getElementById('discount-btn');
+  var feedback = document.getElementById('discount-feedback');
+  var priceFinal    = document.getElementById('price-final');
+  var priceOriginal = document.getElementById('price-original');
+  var discountTag   = document.getElementById('price-discount-tag');
+  var priceNote     = document.getElementById('price-note');
+
+  // Guard: do nothing if already applied
+  if (btn.disabled) return;
+
+  // — Button state: applied
+  btn.textContent = 'Desconto aplicado ✅';
+  btn.disabled    = true;
+
+  // — Show feedback message (fade-in)
+  feedback.classList.add('show');
+
+  // — Animate price out, swap, animate in
+  priceFinal.style.opacity   = '0';
+  priceFinal.style.transform = 'scale(0.85)';
+
+  setTimeout(function() {
+    // Update prices
+    priceOriginal.textContent = 'De R$30';
+    priceFinal.textContent    = 'R$19';
+    discountTag.classList.add('show');
+    priceNote.textContent  = '🎉 Desconto exclusivo aplicado!';
+    priceNote.style.color  = '#22C55E';
+
+    // Fade price back in
+    priceFinal.style.opacity   = '1';
+    priceFinal.style.transform = 'scale(1.08)';
+  }, 300);
+
+  setTimeout(function() {
+    priceFinal.style.transform = 'scale(1)';
+  }, 600);
+
+  // — Swap all purchase links
+  document.querySelectorAll('a.btn, a.hero-cta, a.btn-main').forEach(function(a) {
+    a.href = LINK_DESCONTO;
+  });
+}
+
+// ── IMAGE SLIDER ──────────────────────────────────────
+(function () {
+  var track   = document.getElementById('sliderTrack');
+  var wrapper = document.getElementById('sliderWrapper');
+  var dotsEl  = document.getElementById('sliderDots');
+  if (!track) return;
+
+  var slides  = track.children;
+  var total   = slides.length;
+  var current = 0;
+  var paused  = false;
+  var timer   = null;
+
+  /* ---- build dots ---- */
+  for (var i = 0; i < total; i++) {
+    (function (idx) {
+      var d = document.createElement('button');
+      d.className = 'slider-dot' + (idx === 0 ? ' active' : '');
+      d.setAttribute('role', 'tab');
+      d.setAttribute('aria-label', 'Tela ' + (idx + 1));
+      d.addEventListener('click', function () { goTo(idx); resetTimer(); });
+      dotsEl.appendChild(d);
+    })(i);
+  }
+
+  function updateDots() {
+    var dots = dotsEl.querySelectorAll('.slider-dot');
+    dots.forEach(function (d, i) { d.classList.toggle('active', i === current); });
+  }
+
+  function goTo(idx) {
+    current = ((idx % total) + total) % total;
+    track.style.transform = 'translateX(-' + (current * 100) + '%)';
+    updateDots();
+  }
+
+  function next() { goTo(current + 1); }
+
+  function startTimer() {
+    timer = setInterval(function () { if (!paused) next(); }, 3000);
+  }
+
+  function resetTimer() { clearInterval(timer); startTimer(); }
+
+  /* ---- pause on hover (desktop) ---- */
+  wrapper.addEventListener('mouseenter', function () { paused = true; });
+  wrapper.addEventListener('mouseleave', function () { paused = false; });
+
+  /* ---- swipe on mobile ---- */
+  var touchX = 0;
+  wrapper.addEventListener('touchstart', function (e) {
+    touchX = e.changedTouches[0].clientX;
+    paused = true;
+  }, { passive: true });
+  wrapper.addEventListener('touchend', function (e) {
+    var dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 40) { dx < 0 ? next() : goTo(current - 1); resetTimer(); }
+    paused = false;
+  }, { passive: true });
+
+  /* ---- drag on desktop ---- */
+  var mouseX = 0, dragging = false;
+  wrapper.addEventListener('mousedown', function (e) { mouseX = e.clientX; dragging = true; paused = true; });
+  window.addEventListener('mouseup', function (e) {
+    if (!dragging) return;
+    dragging = false;
+    var dx = e.clientX - mouseX;
+    if (Math.abs(dx) > 40) { dx < 0 ? next() : goTo(current - 1); resetTimer(); }
+    paused = false;
+  });
+
+  startTimer();
+})();
+</script>
+
+</body>
+</html>
